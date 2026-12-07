@@ -27,6 +27,7 @@
   <section id="going" hidden>
     <p>Heading to the club...</p>
     <a class="btn" id="go" href="#">Open the game</a>
+    <p class="muted" id="webline" hidden style="margin-top:1rem"><a id="web" href="#" style="color:#c9b994">Play in the browser instead</a></p>
     <p class="muted" style="margin-top:1.4rem">Nothing opening? Join the party's Wi-Fi, then scan again.</p>
   </section>
   <section id="nohost" hidden>
@@ -60,9 +61,18 @@
   function show(id) { document.getElementById(id).hidden = false; }
   if (saved && (h || clue !== null)) {
     var target = "http://" + saved + "/play.html" + (clue !== null ? "?clue=" + clue : "");
-    document.getElementById("go").href = target;
+    var go = target;
+    if (/Android/i.test(navigator.userAgent)) {
+      // Open the Blue Canary app if it's installed; Chrome falls back to the browser page if not.
+      go = "intent://play?h=" + encodeURIComponent(saved) + (clue !== null ? "&c=" + clue : "") +
+        "#Intent;scheme=bluecanary;package=com.bluecanary.host;S.browser_fallback_url=" +
+        encodeURIComponent(target) + ";end";
+      document.getElementById("web").href = target;
+      show("webline");
+    }
+    document.getElementById("go").href = go;
     show("going");
-    location.replace(target);
+    location.replace(go);
   } else if (clue !== null) {
     document.getElementById("num").textContent = "No. " + (clue < 10 ? "0" : "") + clue;
     show("nohost");
