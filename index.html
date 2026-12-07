@@ -60,7 +60,8 @@
   if (saved && !PRIVATE.test(saved)) saved = null;
   function show(id) { document.getElementById(id).hidden = false; }
   if (saved && (h || clue !== null)) {
-    var target = "http://" + saved + "/play.html" + (clue !== null ? "?clue=" + clue : "");
+    // linked=1 tells the game page this phone is linked, so it can hide its "Link this phone" hint.
+    var target = "http://" + saved + "/play.html?linked=1" + (clue !== null ? "&clue=" + clue : "");
     var go = target;
     if (/Android/i.test(navigator.userAgent)) {
       // Open the Blue Canary app if it's installed; Chrome falls back to the browser page if not.
